@@ -1,0 +1,1285 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum MembershipStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum RoleCode {
+  SUPER_ADMIN
+  CLINIC_ADMIN
+  PROFESSIONAL
+  RECEPTION
+  CRM
+  AUDITOR
+}
+
+enum PermissionAction {
+  CREATE
+  READ
+  UPDATE
+  DELETE
+  MANAGE
+}
+
+enum PermissionScope {
+  GLOBAL
+  ORGANIZATION
+  CLINIC
+  OWN
+}
+
+enum AuditAction {
+  LOGIN
+  LOGOUT
+  LOGIN_FAILED
+  USER_CREATED
+  USER_UPDATED
+  PATIENT_CREATED
+  PATIENT_UPDATED
+  PATIENT_DELETED
+  PATIENT_PORTAL_ACTIVATED
+  PATIENT_PORTAL_DEACTIVATED
+  PATIENT_PORTAL_RESET
+  APPOINTMENT_CREATED
+  APPOINTMENT_UPDATED
+  APPOINTMENT_RESCHEDULED
+  APPOINTMENT_CANCELLED
+  APPOINTMENT_STATUS_CHANGED
+  APPOINTMENT_ARRIVED
+  APPOINTMENT_STARTED
+  APPOINTMENT_COMPLETED
+  CLINICAL_RECORD_CREATED
+  CLINICAL_RECORD_UPDATED
+  CLINICAL_NOTE_CREATED
+  CLINICAL_ATTACHMENT_ADDED
+  ODONTOGRAM_ENTRY_CREATED
+  ODONTOGRAM_ENTRY_UPDATED
+  ODONTOGRAM_ENTRY_DELETED
+  TREATMENT_PLAN_CREATED
+  TREATMENT_PLAN_UPDATED
+  TREATMENT_PLAN_STATUS_CHANGED
+  TREATMENT_PLAN_CANCELLED
+  TREATMENT_PROCEDURE_CREATED
+  TREATMENT_PROCEDURE_UPDATED
+  TREATMENT_PROCEDURE_STATUS_CHANGED
+  TREATMENT_PROCEDURE_COMPLETED
+  BUDGET_CREATED
+  BUDGET_SENT
+  BUDGET_UPDATED
+  BUDGET_ACCEPTED
+  BUDGET_PARTIALLY_ACCEPTED
+  BUDGET_REJECTED
+  BUDGET_EXPIRED
+  BUDGET_PDF_GENERATED
+  BUDGET_VERSION_CREATED
+  PAYMENT_CREATED
+  PAYMENT_CANCELLED
+  PAYMENT_ALLOCATED
+  PAYMENT_RECEIPT_GENERATED
+  CASH_SESSION_OPENED
+  CASH_SESSION_CLOSED
+  CASH_MOVEMENT_CREATED
+  PAYMENT_METHOD_CREATED
+  PAYMENT_METHOD_UPDATED
+  DOCUMENT_CREATED
+  DOCUMENT_UPLOADED
+  DOCUMENT_GENERATED
+  DOCUMENT_VERSION_CREATED
+  DOCUMENT_VIEWED
+  DOCUMENT_DOWNLOADED
+  DOCUMENT_PRINTED
+  DOCUMENT_VISIBILITY_CHANGED
+  DOCUMENT_ARCHIVED
+  DOCUMENT_VOIDED
+  CONSENT_CREATED
+  CONSENT_ACCEPTED
+  CONSENT_DECLINED
+  CONSENT_REVOKED
+  TEMPLATE_CREATED
+  TEMPLATE_UPDATED
+  TEMPLATE_DEACTIVATED
+  AI_REQUESTED
+  AI_GENERATED
+  AI_BLOCKED
+  AI_FAILED
+  AI_REGENERATED
+  AI_SUGGESTION_ACCEPTED
+  AI_SUGGESTION_MODIFIED
+  AI_SUGGESTION_REJECTED
+  AI_CONTENT_SHARED_WITH_PATIENT
+  AI_PROVIDER_UNAVAILABLE
+  AI_CONSENT_MISSING
+  AI_FEATURE_FLAG_CHANGED
+  AI_PROMPT_VERSION_CREATED
+  AI_PROMPT_ACTIVATED
+  AI_PROVIDER_REGISTERED
+  AI_PROVIDER_STATUS_CHANGED
+  ROLE_CHANGED
+  PERMISSION_CHANGED
+  TENANT_CHANGED
+  ACCESS_DENIED
+}
+
+enum PatientStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum PatientPortalStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  WAITING
+  IN_PROGRESS
+  COMPLETED
+  NO_SHOW
+  ATTENDED
+  CANCELLED
+  ABSENT
+}
+
+enum TreatmentPlanStatus {
+  DRAFT
+  PROPOSED
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum TreatmentProcedureStatus {
+  PENDING
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum DiscountType {
+  NONE
+  PERCENTAGE
+  FIXED
+}
+
+enum BudgetStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  PARTIALLY_ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum BudgetItemStatus {
+  INCLUDED
+  ACCEPTED
+  REJECTED
+}
+
+enum PaymentStatus {
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethodType {
+  CASH
+  CARD
+  BANK_TRANSFER
+  DIGITAL_WALLET
+  OTHER
+}
+
+enum CashSessionStatus {
+  OPEN
+  CLOSED
+}
+
+enum CashMovementType {
+  INCOME
+  EXPENSE
+  ADJUSTMENT
+}
+
+enum ClinicalDocumentCategory {
+  CLINICAL_NOTE
+  INFORMED_CONSENT
+  EXAM_RESULT
+  RADIOGRAPH
+  IMAGE
+  PRESCRIPTION
+  CERTIFICATE
+  BUDGET
+  RECEIPT
+  IDENTIFICATION
+  INSURANCE
+  OTHER
+}
+
+enum ClinicalDocumentStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+  VOIDED
+}
+
+enum ClinicalDocumentVisibility {
+  INTERNAL
+  PATIENT_VISIBLE
+}
+
+enum ClinicalDocumentSourceType {
+  UPLOADED
+  GENERATED
+  SYSTEM
+}
+
+enum InformedConsentStatus {
+  DRAFT
+  PENDING
+  ACCEPTED
+  DECLINED
+  REVOKED
+}
+
+enum AICapabilityKey {
+  CLINICAL_SUMMARY
+  EVOLUTION_DRAFT
+  TREATMENT_EXPLANATION
+  DAILY_OPERATIONAL_SUMMARY
+  DOCUMENT_DRAFT
+}
+
+enum AIProviderStatus {
+  ACTIVE
+  DEGRADED
+  DISABLED
+  MAINTENANCE
+}
+
+enum AIFeatureFlagLevel {
+  GLOBAL
+  ORGANIZATION
+  CLINIC
+  MODULE
+  CAPABILITY
+  PROVIDER
+}
+
+enum AIFeatureFlagMode {
+  ENABLED
+  DISABLED
+  EXPERIMENTAL
+}
+
+enum AISuggestionStatus {
+  SUGGESTED
+  ACCEPTED_UNCHANGED
+  ACCEPTED_MODIFIED
+  REJECTED
+}
+
+enum AIUsageOutcome {
+  SUCCESS
+  ERROR
+  BLOCKED
+}
+
+enum AIUsageLimitScope {
+  ORGANIZATION
+  CLINIC
+  CAPABILITY
+}
+
+enum ClinicalAttachmentType {
+  DOCUMENT
+  IMAGE
+}
+
+enum ClinicalNoteAuthorship {
+  HUMAN
+  AI_ASSISTED
+}
+
+enum DentalSurface {
+  VESTIBULAR
+  LINGUAL_PALATAL
+  MESIAL
+  DISTAL
+  OCCLUSAL_INCISAL
+}
+
+enum DentalFindingStatus {
+  HEALTHY
+  CARIES
+  FILLING
+  CROWN
+  IMPLANT
+  MISSING
+  EXTRACTION_INDICATED
+  ROOT_CANAL
+  FRACTURE
+  OBSERVATION
+}
+
+enum DentalFindingCategory {
+  EXISTING
+  COMPLETED_TREATMENT
+}
+
+enum TechnicalLogLevel {
+  INFO
+  WARN
+  ERROR
+}
+
+model Organization {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  clinics     Clinic[]
+  memberships Membership[]
+  auditEvents AuditEvent[]
+  logs        TechnicalLog[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model Clinic {
+  id                String             @id @default(cuid())
+  organizationId    String
+  organization      Organization       @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  name              String
+  slug              String
+  memberships       Membership[]
+  patients          Patient[]
+  appointments      Appointment[]
+  budgets           Budget[]
+  payments          Payment[]
+  paymentMethods    PaymentMethod[]
+  cashSessions      CashSession[]
+  clinicalDocuments ClinicalDocument[]
+  documentTemplates DocumentTemplate[]
+  informedConsents  InformedConsent[]
+  clinicalRecords   ClinicalRecord[]
+  odontogramEntries OdontogramEntry[]
+  auditEvents       AuditEvent[]
+  logs              TechnicalLog[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@unique([organizationId, slug])
+  @@index([organizationId])
+}
+
+model Patient {
+  id                  String                   @id @default(cuid())
+  organizationId      String
+  clinicId            String
+  clinic              Clinic                   @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  firstName           String
+  lastName            String
+  documentType        String
+  documentNumber      String
+  phone               String
+  email               String?
+  status              PatientStatus            @default(ACTIVE)
+  portalAccount       PatientPortalAccount?
+  appointments        Appointment[]
+  treatmentPlans      TreatmentPlan[]
+  budgets             Budget[]
+  payments            Payment[]
+  clinicalDocuments   ClinicalDocument[]
+  informedConsents    InformedConsent[]
+  clinicalRecord      ClinicalRecord?
+  clinicalVersions    ClinicalRecordVersion[]
+  clinicalNotes       ClinicalEvolutionNote[]
+  clinicalAttachments ClinicalAttachment[]
+  odontogramEntries   OdontogramEntry[]
+  odontogramHistories OdontogramEntryHistory[]
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+
+  @@unique([clinicId, documentType, documentNumber])
+  @@index([organizationId, clinicId, status])
+  @@index([clinicId, lastName, firstName])
+  @@index([clinicId, phone])
+}
+
+model TreatmentPlan {
+  id                 String               @id @default(cuid())
+  organizationId     String
+  clinicId           String
+  patientId          String
+  patient            Patient              @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  name               String
+  description        String?
+  diagnosis          String?
+  professionalId     String?
+  professional       User?                @relation("TreatmentPlansProfessional", fields: [professionalId], references: [id], onDelete: SetNull)
+  status             TreatmentPlanStatus  @default(DRAFT)
+  notes              String?
+  acceptedAt         DateTime?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  cancelledAt        DateTime?
+  createdById        String
+  createdBy          User                 @relation("TreatmentPlansCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById        String?
+  updatedBy          User?                @relation("TreatmentPlansUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  procedures         TreatmentProcedure[]
+  budgets            Budget[]
+  payments           Payment[]
+  clinicalDocuments  ClinicalDocument[]
+  informedConsents   InformedConsent[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  paymentAllocations PaymentAllocation[]
+
+  @@index([organizationId, clinicId, patientId, status])
+  @@index([professionalId, status])
+}
+
+model TreatmentProcedure {
+  id                  String                   @id @default(cuid())
+  organizationId      String
+  clinicId            String
+  treatmentPlanId     String
+  treatmentPlan       TreatmentPlan            @relation(fields: [treatmentPlanId], references: [id], onDelete: Restrict)
+  name                String
+  internalCode        String?
+  description         String?
+  toothNumber         Int?
+  surface             DentalSurface?
+  quantity            Decimal                  @db.Decimal(10, 2)
+  unitPrice           Decimal                  @db.Decimal(12, 2)
+  discountType        DiscountType             @default(NONE)
+  discountValue       Decimal?                 @db.Decimal(12, 2)
+  total               Decimal                  @db.Decimal(12, 2)
+  professionalId      String?
+  professional        User?                    @relation("TreatmentProceduresProfessional", fields: [professionalId], references: [id], onDelete: SetNull)
+  status              TreatmentProcedureStatus @default(PENDING)
+  estimatedDate       DateTime?
+  performedAt         DateTime?
+  notes               String?
+  odontogramFindingId String?
+  odontogramFinding   OdontogramEntry?         @relation(fields: [odontogramFindingId], references: [id], onDelete: SetNull)
+  budgetItems         BudgetItem[]
+  paymentAllocations  PaymentAllocation[]
+  informedConsents    InformedConsent[]
+  createdById         String
+  createdBy           User                     @relation("TreatmentProceduresCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById         String?
+  updatedBy           User?                    @relation("TreatmentProceduresUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+
+  @@index([organizationId, clinicId, treatmentPlanId, status])
+  @@index([odontogramFindingId])
+  @@index([professionalId, status])
+}
+
+model Budget {
+  id                String              @id @default(cuid())
+  organizationId    String
+  clinicId          String
+  clinic            Clinic              @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId         String
+  patient           Patient             @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  treatmentPlanId   String
+  treatmentPlan     TreatmentPlan       @relation(fields: [treatmentPlanId], references: [id], onDelete: Restrict)
+  budgetNumber      String
+  version           Int                 @default(1)
+  title             String
+  notes             String?
+  subtotal          Decimal             @db.Decimal(12, 2)
+  discount          Decimal             @db.Decimal(12, 2)
+  tax               Decimal             @db.Decimal(12, 2)
+  total             Decimal             @db.Decimal(12, 2)
+  currency          String              @default("ARS")
+  status            BudgetStatus        @default(DRAFT)
+  expiresAt         DateTime
+  sentAt            DateTime?
+  acceptedAt        DateTime?
+  rejectedAt        DateTime?
+  pdfGeneratedAt    DateTime?
+  createdById       String
+  createdBy         User                @relation("BudgetsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedById       String?
+  updatedBy         User?               @relation("BudgetsUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  items             BudgetItem[]
+  payments          Payment[]
+  allocations       PaymentAllocation[]
+  clinicalDocuments ClinicalDocument[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@unique([clinicId, budgetNumber, version])
+  @@index([organizationId, clinicId, patientId, status])
+  @@index([treatmentPlanId, version])
+  @@index([expiresAt, status])
+}
+
+model BudgetItem {
+  id                   String              @id @default(cuid())
+  budgetId             String
+  budget               Budget              @relation(fields: [budgetId], references: [id], onDelete: Restrict)
+  treatmentProcedureId String
+  treatmentProcedure   TreatmentProcedure  @relation(fields: [treatmentProcedureId], references: [id], onDelete: Restrict)
+  description          String
+  quantity             Decimal             @db.Decimal(10, 2)
+  unitPrice            Decimal             @db.Decimal(12, 2)
+  discount             Decimal             @db.Decimal(12, 2)
+  total                Decimal             @db.Decimal(12, 2)
+  status               BudgetItemStatus    @default(INCLUDED)
+  paymentAllocations   PaymentAllocation[]
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  @@unique([budgetId, treatmentProcedureId])
+  @@index([budgetId, status])
+  @@index([treatmentProcedureId])
+}
+
+model PaymentMethod {
+  id                String            @id @default(cuid())
+  organizationId    String
+  clinicId          String?
+  clinic            Clinic?           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  name              String
+  type              PaymentMethodType
+  active            Boolean           @default(true)
+  requiresReference Boolean           @default(false)
+  payments          Payment[]
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@unique([organizationId, clinicId, name])
+  @@index([organizationId, clinicId, active])
+}
+
+model Payment {
+  id                 String              @id @default(cuid())
+  organizationId     String
+  clinicId           String
+  clinic             Clinic              @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId          String
+  patient            Patient             @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  budgetId           String?
+  budget             Budget?             @relation(fields: [budgetId], references: [id], onDelete: Restrict)
+  treatmentPlanId    String?
+  treatmentPlan      TreatmentPlan?      @relation(fields: [treatmentPlanId], references: [id], onDelete: Restrict)
+  cashSessionId      String?
+  cashSession        CashSession?        @relation(fields: [cashSessionId], references: [id], onDelete: Restrict)
+  amount             Decimal             @db.Decimal(12, 2)
+  currency           String              @default("ARS")
+  paymentMethodId    String
+  paymentMethod      PaymentMethod       @relation(fields: [paymentMethodId], references: [id], onDelete: Restrict)
+  receiptNumber      String
+  reference          String?
+  notes              String?
+  status             PaymentStatus       @default(COMPLETED)
+  paidAt             DateTime
+  receiptGeneratedAt DateTime?
+  createdById        String
+  createdBy          User                @relation("PaymentsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  cancelledAt        DateTime?
+  cancelledById      String?
+  cancelledBy        User?               @relation("PaymentsCancelledBy", fields: [cancelledById], references: [id], onDelete: SetNull)
+  cancellationReason String?
+  allocations        PaymentAllocation[]
+  clinicalDocuments  ClinicalDocument[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@unique([clinicId, receiptNumber])
+  @@index([organizationId, clinicId, patientId, status])
+  @@index([budgetId, status])
+  @@index([cashSessionId, status])
+  @@index([paidAt, status])
+}
+
+model PaymentAllocation {
+  id                   String              @id @default(cuid())
+  organizationId       String
+  clinicId             String
+  paymentId            String
+  payment              Payment             @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  budgetId             String?
+  budget               Budget?             @relation(fields: [budgetId], references: [id], onDelete: Restrict)
+  budgetItemId         String?
+  budgetItem           BudgetItem?         @relation(fields: [budgetItemId], references: [id], onDelete: Restrict)
+  treatmentPlanId      String?
+  treatmentPlan        TreatmentPlan?      @relation(fields: [treatmentPlanId], references: [id], onDelete: Restrict)
+  treatmentProcedureId String?
+  treatmentProcedure   TreatmentProcedure? @relation(fields: [treatmentProcedureId], references: [id], onDelete: Restrict)
+  amount               Decimal             @db.Decimal(12, 2)
+  createdAt            DateTime            @default(now())
+
+  @@index([organizationId, clinicId, paymentId])
+  @@index([budgetId])
+  @@index([budgetItemId])
+  @@index([treatmentPlanId])
+  @@index([treatmentProcedureId])
+}
+
+model CashSession {
+  id             String            @id @default(cuid())
+  organizationId String
+  clinicId       String
+  clinic         Clinic            @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  openedById     String
+  openedBy       User              @relation("CashSessionsOpenedBy", fields: [openedById], references: [id], onDelete: Restrict)
+  openedAt       DateTime          @default(now())
+  openingAmount  Decimal           @db.Decimal(12, 2)
+  closedById     String?
+  closedBy       User?             @relation("CashSessionsClosedBy", fields: [closedById], references: [id], onDelete: SetNull)
+  closedAt       DateTime?
+  closingAmount  Decimal?          @db.Decimal(12, 2)
+  expectedAmount Decimal?          @db.Decimal(12, 2)
+  difference     Decimal?          @db.Decimal(12, 2)
+  status         CashSessionStatus @default(OPEN)
+  notes          String?
+  payments       Payment[]
+  movements      CashMovement[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([organizationId, clinicId, status])
+  @@index([openedAt, status])
+}
+
+model CashMovement {
+  id             String           @id @default(cuid())
+  organizationId String
+  clinicId       String
+  cashSessionId  String
+  cashSession    CashSession      @relation(fields: [cashSessionId], references: [id], onDelete: Restrict)
+  type           CashMovementType
+  amount         Decimal          @db.Decimal(12, 2)
+  description    String
+  createdById    String
+  createdBy      User             @relation("CashMovementsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt      DateTime         @default(now())
+
+  @@index([organizationId, clinicId, cashSessionId])
+  @@index([type, createdAt])
+}
+
+model ClinicalDocument {
+  id                     String                     @id @default(cuid())
+  organizationId         String
+  clinicId               String
+  clinic                 Clinic                     @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId              String
+  patient                Patient                    @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  category               ClinicalDocumentCategory
+  title                  String
+  description            String?
+  status                 ClinicalDocumentStatus     @default(ACTIVE)
+  visibility             ClinicalDocumentVisibility @default(INTERNAL)
+  sourceType             ClinicalDocumentSourceType
+  currentVersionId       String?
+  relatedAppointmentId   String?
+  relatedAppointment     Appointment?               @relation(fields: [relatedAppointmentId], references: [id], onDelete: SetNull)
+  relatedTreatmentPlanId String?
+  relatedTreatmentPlan   TreatmentPlan?             @relation(fields: [relatedTreatmentPlanId], references: [id], onDelete: SetNull)
+  relatedBudgetId        String?
+  relatedBudget          Budget?                    @relation(fields: [relatedBudgetId], references: [id], onDelete: SetNull)
+  relatedPaymentId       String?
+  relatedPayment         Payment?                   @relation(fields: [relatedPaymentId], references: [id], onDelete: SetNull)
+  createdById            String
+  createdBy              User                       @relation("ClinicalDocumentsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  versions               DocumentVersion[]          @relation("DocumentVersions")
+  currentVersion         DocumentVersion?           @relation("CurrentDocumentVersion", fields: [currentVersionId], references: [id], onDelete: SetNull)
+  informedConsent        InformedConsent?
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
+  archivedAt             DateTime?
+
+  @@index([organizationId, clinicId, patientId, status])
+  @@index([visibility, status])
+  @@index([relatedTreatmentPlanId])
+  @@index([relatedBudgetId])
+  @@index([relatedPaymentId])
+}
+
+model DocumentVersion {
+  id                 String             @id @default(cuid())
+  organizationId     String
+  clinicalDocumentId String
+  clinicalDocument   ClinicalDocument   @relation("DocumentVersions", fields: [clinicalDocumentId], references: [id], onDelete: Restrict)
+  currentFor         ClinicalDocument[] @relation("CurrentDocumentVersion")
+  versionNumber      Int
+  storageKey         String?
+  fileName           String?
+  mimeType           String?
+  fileSize           Int?
+  checksum           String?
+  content            String?
+  generatedData      Json?
+  createdById        String
+  createdBy          User               @relation("DocumentVersionsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  acceptedConsents   InformedConsent[]  @relation("AcceptedConsentVersion")
+  createdAt          DateTime           @default(now())
+
+  @@unique([clinicalDocumentId, versionNumber])
+  @@index([organizationId, clinicalDocumentId])
+  @@index([storageKey])
+}
+
+model DocumentTemplate {
+  id               String                   @id @default(cuid())
+  organizationId   String
+  clinicId         String?
+  clinic           Clinic?                  @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  name             String
+  category         ClinicalDocumentCategory
+  description      String?
+  content          String
+  variables        Json
+  active           Boolean                  @default(true)
+  createdById      String
+  createdBy        User                     @relation("DocumentTemplatesCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  informedConsents InformedConsent[]
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+
+  @@unique([organizationId, clinicId, name])
+  @@index([organizationId, clinicId, active])
+}
+
+model InformedConsent {
+  id                    String                @id @default(cuid())
+  organizationId        String
+  clinicId              String
+  clinic                Clinic                @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId             String
+  patient               Patient               @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  clinicalDocumentId    String                @unique
+  clinicalDocument      ClinicalDocument      @relation(fields: [clinicalDocumentId], references: [id], onDelete: Restrict)
+  acceptedVersionId     String?
+  acceptedVersion       DocumentVersion?      @relation("AcceptedConsentVersion", fields: [acceptedVersionId], references: [id], onDelete: SetNull)
+  templateId            String?
+  template              DocumentTemplate?     @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  treatmentPlanId       String?
+  treatmentPlan         TreatmentPlan?        @relation(fields: [treatmentPlanId], references: [id], onDelete: SetNull)
+  treatmentProcedureId  String?
+  treatmentProcedure    TreatmentProcedure?   @relation(fields: [treatmentProcedureId], references: [id], onDelete: SetNull)
+  status                InformedConsentStatus @default(DRAFT)
+  acceptedAt            DateTime?
+  declinedAt            DateTime?
+  revokedAt             DateTime?
+  acceptedByPatientName String?
+  patientDocumentNumber String?
+  witnessName           String?
+  professionalId        String?
+  professional          User?                 @relation("InformedConsentsProfessional", fields: [professionalId], references: [id], onDelete: SetNull)
+  notes                 String?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  createdById           String
+  createdBy             User                  @relation("InformedConsentsCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, clinicId, patientId, status])
+  @@index([treatmentPlanId])
+  @@index([treatmentProcedureId])
+}
+
+model OdontogramEntry {
+  id                  String                   @id @default(cuid())
+  organizationId      String
+  clinicId            String
+  clinic              Clinic                   @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId           String
+  patient             Patient                  @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  toothNumber         Int
+  surface             DentalSurface
+  status              DentalFindingStatus
+  category            DentalFindingCategory
+  note                String                   @default("")
+  professionalId      String
+  professional        User                     @relation("OdontogramEntriesProfessional", fields: [professionalId], references: [id], onDelete: Restrict)
+  histories           OdontogramEntryHistory[]
+  treatmentProcedures TreatmentProcedure[]
+  voidedAt            DateTime?
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+
+  @@index([organizationId, clinicId, patientId, voidedAt])
+  @@index([clinicId, toothNumber, surface])
+  @@index([professionalId, createdAt])
+}
+
+model OdontogramEntryHistory {
+  id                String          @id @default(cuid())
+  odontogramEntryId String
+  odontogramEntry   OdontogramEntry @relation(fields: [odontogramEntryId], references: [id], onDelete: Restrict)
+  organizationId    String
+  clinicId          String
+  patientId         String
+  patient           Patient         @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  changedByUserId   String
+  changedByUser     User            @relation("OdontogramEntryHistoriesChangedBy", fields: [changedByUserId], references: [id], onDelete: Restrict)
+  action            String
+  snapshot          Json
+  createdAt         DateTime        @default(now())
+
+  @@index([organizationId, clinicId, patientId, createdAt])
+  @@index([changedByUserId, createdAt])
+}
+
+model ClinicalRecord {
+  id                  String                  @id @default(cuid())
+  organizationId      String
+  clinicId            String
+  clinic              Clinic                  @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId           String                  @unique
+  patient             Patient                 @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  summary             String                  @default("")
+  consultationReason  String                  @default("")
+  medicalHistory      String                  @default("")
+  allergies           String                  @default("")
+  currentMedication   String                  @default("")
+  systemicDiseases    String                  @default("")
+  relevantHabits      String                  @default("")
+  generalObservations String                  @default("")
+  versions            ClinicalRecordVersion[]
+  notes               ClinicalEvolutionNote[]
+  attachments         ClinicalAttachment[]
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+
+  @@index([organizationId, clinicId])
+  @@index([clinicId, patientId])
+}
+
+model ClinicalRecordVersion {
+  id               String         @id @default(cuid())
+  clinicalRecordId String
+  clinicalRecord   ClinicalRecord @relation(fields: [clinicalRecordId], references: [id], onDelete: Restrict)
+  organizationId   String
+  clinicId         String
+  patientId        String
+  patient          Patient        @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  versionNumber    Int
+  changedByUserId  String?
+  changedByUser    User?          @relation("ClinicalRecordVersionsChangedBy", fields: [changedByUserId], references: [id], onDelete: SetNull)
+  changeReason     String?
+  snapshot         Json
+  createdAt        DateTime       @default(now())
+
+  @@unique([clinicalRecordId, versionNumber])
+  @@index([organizationId, clinicId, patientId, createdAt])
+}
+
+model ClinicalEvolutionNote {
+  id               String                 @id @default(cuid())
+  clinicalRecordId String
+  clinicalRecord   ClinicalRecord         @relation(fields: [clinicalRecordId], references: [id], onDelete: Restrict)
+  organizationId   String
+  clinicId         String
+  patientId        String
+  patient          Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  authorUserId     String
+  authorUser       User                   @relation("ClinicalEvolutionNotesAuthored", fields: [authorUserId], references: [id], onDelete: Restrict)
+  note             String
+  authorship       ClinicalNoteAuthorship @default(HUMAN)
+  aiSuggestionId   String?
+  createdAt        DateTime               @default(now())
+
+  @@index([organizationId, clinicId, patientId, createdAt])
+  @@index([authorUserId, createdAt])
+  @@index([aiSuggestionId])
+}
+
+model ClinicalAttachment {
+  id               String                 @id @default(cuid())
+  clinicalRecordId String
+  clinicalRecord   ClinicalRecord         @relation(fields: [clinicalRecordId], references: [id], onDelete: Restrict)
+  organizationId   String
+  clinicId         String
+  patientId        String
+  patient          Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  uploadedByUserId String
+  uploadedByUser   User                   @relation("ClinicalAttachmentsUploadedBy", fields: [uploadedByUserId], references: [id], onDelete: Restrict)
+  type             ClinicalAttachmentType
+  fileName         String
+  storageKey       String
+  mimeType         String
+  sizeBytes        Int?
+  description      String?
+  createdAt        DateTime               @default(now())
+
+  @@index([organizationId, clinicId, patientId, createdAt])
+  @@index([uploadedByUserId, createdAt])
+}
+
+model Appointment {
+  id                  String             @id @default(cuid())
+  organizationId      String
+  clinicId            String
+  clinic              Clinic             @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  patientId           String
+  patient             Patient            @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  professionalId      String
+  professional        User               @relation("ProfessionalAppointments", fields: [professionalId], references: [id], onDelete: Restrict)
+  clinicalDocuments   ClinicalDocument[]
+  startsAt            DateTime
+  endsAt              DateTime
+  durationMinutes     Int
+  reason              String
+  administrativeNotes String?
+  status              AppointmentStatus  @default(SCHEDULED)
+  arrivedAt           DateTime?
+  startedAt           DateTime?
+  completedAt         DateTime?
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@unique([clinicId, professionalId, startsAt])
+  @@index([organizationId, clinicId, startsAt])
+  @@index([clinicId, patientId, startsAt])
+  @@index([clinicId, professionalId, startsAt])
+  @@index([clinicId, status, startsAt])
+}
+
+model PatientPortalAccount {
+  id             String                 @id @default(cuid())
+  organizationId String
+  clinicId       String
+  patientId      String                 @unique
+  patient        Patient                @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  email          String                 @unique
+  passwordHash   String
+  status         PatientPortalStatus    @default(ACTIVE)
+  sessions       PatientPortalSession[]
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  @@index([organizationId, clinicId])
+}
+
+model PatientPortalSession {
+  id             String               @id @default(cuid())
+  tokenHash      String               @unique
+  accountId      String
+  account        PatientPortalAccount @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  organizationId String
+  clinicId       String
+  patientId      String
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@index([accountId])
+  @@index([organizationId, clinicId, patientId])
+}
+
+model AIProvider {
+  id                     String           @id @default(cuid())
+  providerKey            String           @unique
+  displayName            String
+  status                 AIProviderStatus @default(DISABLED)
+  capabilities           Json
+  active                 Boolean          @default(false)
+  experimental           Boolean          @default(false)
+  configurationReference String?
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+
+  @@index([status, active])
+}
+
+model AICapability {
+  id                    String          @id @default(cuid())
+  capability            AICapabilityKey @unique
+  module                String
+  allowedRoles          Json
+  minimumContext        Json
+  requiresHumanApproval Boolean         @default(true)
+  outputType            String
+  enabled               Boolean         @default(false)
+  compatibleProviders   Json
+  usageLimit            Int?
+  activePromptVersion   Int?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  @@index([module, enabled])
+}
+
+model AIPromptVersion {
+  id                String          @id @default(cuid())
+  organizationId    String?
+  clinicId          String?
+  capability        AICapabilityKey
+  version           Int
+  name              String
+  systemInstruction String
+  template          String
+  allowedVariables  Json
+  outputSchema      Json?
+  active            Boolean         @default(false)
+  createdById       String?
+  createdAt         DateTime        @default(now())
+  deactivatedAt     DateTime?
+
+  @@unique([organizationId, clinicId, capability, version])
+  @@index([organizationId, clinicId, capability, active])
+}
+
+model AIFeatureFlag {
+  id                String             @id @default(cuid())
+  organizationId    String?
+  clinicId          String?
+  level             AIFeatureFlagLevel
+  module            String?
+  capability        AICapabilityKey?
+  providerKey       String?
+  mode              AIFeatureFlagMode  @default(DISABLED)
+  providerPrimary   String?
+  providerSecondary String?
+  providerForbidden Json?
+  changedById       String?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  @@index([organizationId, clinicId, level])
+  @@index([capability])
+  @@index([providerKey])
+}
+
+model AISuggestion {
+  id                  String             @id @default(cuid())
+  organizationId      String
+  clinicId            String?
+  patientId           String?
+  capability          AICapabilityKey
+  provider            String
+  model               String
+  promptVersion       Int
+  contextReference    Json
+  generatedContent    String
+  status              AISuggestionStatus @default(SUGGESTED)
+  requestedById       String
+  reviewedById        String?
+  finalContent        String?
+  usefulness          String?
+  sourceInput         Json?
+  sharedWithPatient   Boolean            @default(false)
+  sharedWithPatientAt DateTime?
+  createdAt           DateTime           @default(now())
+  reviewedAt          DateTime?
+
+  @@index([organizationId, clinicId, patientId])
+  @@index([capability, status])
+  @@index([requestedById])
+}
+
+model AIUsageRecord {
+  id             String          @id @default(cuid())
+  organizationId String
+  clinicId       String?
+  userId         String
+  capability     AICapabilityKey
+  provider       String
+  model          String
+  period         String
+  requests       Int             @default(1)
+  inputUnits     Int             @default(0)
+  outputUnits    Int             @default(0)
+  estimatedCost  Decimal         @default(0) @db.Decimal(12, 4)
+  latencyMs      Int             @default(0)
+  outcome        AIUsageOutcome
+  fallbackUsed   Boolean         @default(false)
+  suggestionId   String?
+  errorCategory  String?
+  createdAt      DateTime        @default(now())
+
+  @@index([organizationId, clinicId, period])
+  @@index([capability, provider, outcome])
+  @@index([userId, period])
+}
+
+model AIUsageLimit {
+  id             String            @id @default(cuid())
+  organizationId String
+  clinicId       String?
+  scope          AIUsageLimitScope
+  capability     AICapabilityKey?
+  softLimit      Int
+  hardLimit      Int
+  period         String            @default("monthly")
+  active         Boolean           @default(true)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([organizationId, clinicId, scope, active])
+  @@index([capability])
+}
+
+model User {
+  id                              String                   @id @default(cuid())
+  email                           String                   @unique
+  name                            String
+  passwordHash                    String
+  status                          UserStatus               @default(ACTIVE)
+  memberships                     Membership[]
+  sessions                        Session[]
+  auditEvents                     AuditEvent[]             @relation("ActorAuditEvents")
+  technicalLogs                   TechnicalLog[]
+  createdByEvents                 AuditEvent[]             @relation("TargetUserAuditEvents")
+  professionalAppointments        Appointment[]            @relation("ProfessionalAppointments")
+  treatmentPlansProfessional      TreatmentPlan[]          @relation("TreatmentPlansProfessional")
+  treatmentPlansCreated           TreatmentPlan[]          @relation("TreatmentPlansCreatedBy")
+  treatmentPlansUpdated           TreatmentPlan[]          @relation("TreatmentPlansUpdatedBy")
+  treatmentProceduresProfessional TreatmentProcedure[]     @relation("TreatmentProceduresProfessional")
+  treatmentProceduresCreated      TreatmentProcedure[]     @relation("TreatmentProceduresCreatedBy")
+  treatmentProceduresUpdated      TreatmentProcedure[]     @relation("TreatmentProceduresUpdatedBy")
+  budgetsCreated                  Budget[]                 @relation("BudgetsCreatedBy")
+  budgetsUpdated                  Budget[]                 @relation("BudgetsUpdatedBy")
+  paymentsCreated                 Payment[]                @relation("PaymentsCreatedBy")
+  paymentsCancelled               Payment[]                @relation("PaymentsCancelledBy")
+  cashSessionsOpened              CashSession[]            @relation("CashSessionsOpenedBy")
+  cashSessionsClosed              CashSession[]            @relation("CashSessionsClosedBy")
+  cashMovementsCreated            CashMovement[]           @relation("CashMovementsCreatedBy")
+  clinicalDocumentsCreated        ClinicalDocument[]       @relation("ClinicalDocumentsCreatedBy")
+  documentVersionsCreated         DocumentVersion[]        @relation("DocumentVersionsCreatedBy")
+  documentTemplatesCreated        DocumentTemplate[]       @relation("DocumentTemplatesCreatedBy")
+  informedConsentsProfessional    InformedConsent[]        @relation("InformedConsentsProfessional")
+  informedConsentsCreated         InformedConsent[]        @relation("InformedConsentsCreatedBy")
+  clinicalRecordVersions          ClinicalRecordVersion[]  @relation("ClinicalRecordVersionsChangedBy")
+  clinicalEvolutionNotes          ClinicalEvolutionNote[]  @relation("ClinicalEvolutionNotesAuthored")
+  clinicalAttachments             ClinicalAttachment[]     @relation("ClinicalAttachmentsUploadedBy")
+  odontogramEntries               OdontogramEntry[]        @relation("OdontogramEntriesProfessional")
+  odontogramHistories             OdontogramEntryHistory[] @relation("OdontogramEntryHistoriesChangedBy")
+  createdAt                       DateTime                 @default(now())
+  updatedAt                       DateTime                 @updatedAt
+}
+
+model Membership {
+  id             String           @id @default(cuid())
+  userId         String
+  user           User             @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organizationId String
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  clinicId       String
+  clinic         Clinic           @relation(fields: [clinicId], references: [id], onDelete: Restrict)
+  roleId         String
+  role           Role             @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  status         MembershipStatus @default(ACTIVE)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([userId, clinicId])
+  @@index([organizationId, clinicId])
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  code        RoleCode         @unique
+  name        String
+  description String
+  memberships Membership[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  module      String
+  action      PermissionAction
+  scope       PermissionScope
+  description String
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([module, action, scope])
+}
+
+model RolePermission {
+  roleId       String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@id([roleId, permissionId])
+}
+
+model Session {
+  id             String    @id @default(cuid())
+  tokenHash      String    @unique
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organizationId String
+  clinicId       String
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([organizationId, clinicId])
+}
+
+model AuditEvent {
+  id             String        @id @default(cuid())
+  action         AuditAction
+  actorUserId    String?
+  actorUser      User?         @relation("ActorAuditEvents", fields: [actorUserId], references: [id], onDelete: SetNull)
+  targetUserId   String?
+  targetUser     User?         @relation("TargetUserAuditEvents", fields: [targetUserId], references: [id], onDelete: SetNull)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  clinicId       String?
+  clinic         Clinic?       @relation(fields: [clinicId], references: [id], onDelete: SetNull)
+  requestId      String
+  module         String
+  metadata       Json          @default("{}")
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId, clinicId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model TechnicalLog {
+  id             String            @id @default(cuid())
+  level          TechnicalLogLevel
+  requestId      String
+  userId         String?
+  user           User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  organizationId String?
+  organization   Organization?     @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  clinicId       String?
+  clinic         Clinic?           @relation(fields: [clinicId], references: [id], onDelete: SetNull)
+  module         String
+  message        String
+  durationMs     Int?
+  result         String
+  metadata       Json              @default("{}")
+  createdAt      DateTime          @default(now())
+
+  @@index([level, createdAt])
+  @@index([requestId])
+}
